@@ -1,0 +1,81 @@
+.connections-page {
+  max-width: 980px;
+}
+
+.connections-page > .lede {
+  max-width: 620px;
+}
+
+.source-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 28px 0 34px;
+}
+
+.source-card {
+  min-height: 112px;
+  padding: 18px 20px;
+  background: #fff;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+}
+
+.source-card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.source-card-title strong { font-size: 16px; }
+.source-card-title span { color: #1d4ed8; font: 20px 'IBM Plex Mono', monospace; }
+.source-card small { color: #71717a; font-size: 11px; }
+.source-card p { margin: 14px 0 0; color: #52525b; font-size: 13px; line-height: 1.45; }
+
+.connection-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  padding: 22px 24px;
+  margin: 0 0 18px;
+  background: #fff;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgb(24 24 27 / 3%);
+}
+
+.connection-panel h2,
+.connection-panel > .eyebrow,
+.connection-panel > .muted,
+.connection-panel > .notice,
+.connection-panel > .generated-url {
+  grid-column: 1 / -1;
+}
+
+.connection-panel h2 { margin: -4px 0 -5px; font-size: 18px; letter-spacing: -.02em; }
+.connection-panel > .muted { margin-bottom: 4px; }
+.connection-panel label { color: #52525b; font-size: 12px; }
+.connection-panel input,
+.connection-panel select { display: block; width: 100%; margin-top: 7px; padding: 10px; background: #fff; border: 1px solid #d4d4d8; border-radius: 5px; }
+.checkbox-label { display: flex; align-items: center; gap: 8px; }
+.checkbox-label input { width: auto; margin: 0; }
+.connection-panel small { color: #71717a; line-height: 1.4; }
+.generated-url { display: flex; align-items: center; gap: 12px; padding: 12px; background: #f8f9fa; border: 1px solid #e4e4e7; border-radius: 6px; }
+.generated-url code { flex: 1; overflow: hidden; color: #52525b; font: 11px 'IBM Plex Mono', monospace; text-overflow: ellipsis; white-space: nowrap; }
+
+.connection-list { background: #fff; border-top: 1px solid #d4d4d8; }
+.connection-list .connection-row { gap: 16px; padding: 16px 14px; border-bottom: 1px solid #e4e4e7; }
+.connection-row > div { min-width: 180px; }
+.connection-row > div strong { display: block; font-size: 14px; }
+.connection-row > div small { display: block; overflow: hidden; margin-top: 4px; color: #71717a; font: 10px 'IBM Plex Mono', monospace; text-overflow: ellipsis; white-space: nowrap; }
+.connection-row .text-button { font-size: 12px; white-space: nowrap; }
+
+@media (max-width: 700px) {
+  .source-grid { grid-template-columns: 1fr; margin-top: 22px; }
+  .connection-panel { display: block; padding: 18px; }
+  .connection-panel label,
+  .connection-panel .primary-button { display: block; margin-bottom: 15px; }
+  .generated-url { display: block; }
+  .generated-url code { display: block; margin-bottom: 10px; }
+  .connection-row > div { min-width: 140px; }
+}

@@ -1,0 +1,8 @@
+.inspector-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.inspector-attempt { display: block; padding: 0; }
+.attempt-toggle { display: grid; grid-template-columns: 1fr 1.5fr auto; gap: 12px; width: 100%; padding: 10px 0; border: 0; background: transparent; color: #52525b; text-align: left; font: 11px 'IBM Plex Mono', monospace; cursor: pointer; }
+.attempt-toggle span:nth-child(2) { color: #18181b; }
+.attempt-toggle time { color: #71717a; }
+.attempt-detail { padding: 0 0 10px; color: #71717a; font: 10px 'IBM Plex Mono', monospace; }
+.attempt-detail pre { max-height: 120px; margin: 8px 0 0; padding: 10px; overflow: auto; background: #f8f9fa; white-space: pre-wrap; }
+@media (max-width: 700px) { .attempt-toggle { grid-template-columns: 1fr auto; gap: 6px; } .attempt-toggle span:nth-child(2) { grid-column: 1 / -1; } }

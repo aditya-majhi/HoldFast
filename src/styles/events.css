@@ -1,0 +1,30 @@
+.replay-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: #f8f9fa;
+  border: 1px solid #e4e4e7;
+  border-radius: 6px;
+}
+
+.replay-toolbar > span {
+  flex: 1 1 180px;
+  color: #52525b;
+  font-size: 13px;
+}
+
+.replay-toolbar .primary-button,
+.replay-toolbar .outline-button { margin-top: 0; white-space: nowrap; }
+
+.connection-panel > span { grid-column: 1 / -1; color: #52525b; font-size: 12px; }
+.connection-panel .checkbox-label { display: flex; grid-column: auto; align-items: center; gap: 8px; margin: 0; color: #27272a; cursor: pointer; }
+.connection-panel .checkbox-label input[type="checkbox"] { display: inline-block; width: 16px; height: 16px; margin: 0; accent-color: #1d4ed8; }
+
+@media (max-width: 700px) {
+  .replay-toolbar { align-items: stretch; }
+  .replay-toolbar > span { flex-basis: 100%; }
+  .replay-toolbar button { flex: 1; }
+}

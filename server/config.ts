@@ -1,7 +1,7 @@
 export const port = Number(process.env.PORT ?? 3001);
-export const receiverBaseUrl = process.env.RECEIVER_BASE_URL ?? `http://localhost:${port}`;
+export const receiverBaseUrl = process.env.RECEIVER_BASE_URL ?? `http://127.0.0.1:${port}`;
 export const ingestBaseUrl = process.env.INGEST_BASE_URL ?? `http://localhost:${port}`;
-export const publicBaseUrl = process.env.PUBLIC_BASE_URL ?? ingestBaseUrl;
+export const publicBaseUrl = (process.env.PUBLIC_BASE_URL ?? process.env.RENDER_EXTERNAL_URL ?? ingestBaseUrl).replace(/\/$/, "");
 export const globalConcurrency = Number(process.env.WORKER_GLOBAL_CONCURRENCY ?? 10);
 export const destinationConcurrency = Number(process.env.WORKER_DESTINATION_CONCURRENCY ?? 3);
 export const requestTimeoutMs = Number(process.env.WORKER_REQUEST_TIMEOUT_MS ?? 5000);

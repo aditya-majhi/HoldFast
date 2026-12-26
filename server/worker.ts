@@ -5,6 +5,7 @@ import { getRetrySchedule, retryDelay } from "./retry.js";
 
 let pollInProgress = false;
 let activeCount = 0;
+let workerTimer: ReturnType<typeof setInterval> | undefined;
 
 type Outcome = { status?: number; category?: string; response: string; retryable: boolean };
 
@@ -93,4 +94,8 @@ export async function workOnce() {
   finally { client?.release(); pollInProgress = false; }
 }
 
-export function startWorker() { return setInterval(() => void workOnce(), pollingIntervalMs); }
+export function startWorker() {
+  if (workerTimer) return workerTimer;
+  workerTimer = setInterval(() => void workOnce(), pollingIntervalMs);
+  return workerTimer;
+}
